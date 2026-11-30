@@ -22,10 +22,13 @@ completada hasta probarla.
 
 ### `feat/despliegue-docker-compose`
 
-- [ ] Crear la imagen y la configuracion Compose para `nodo-a` y `nodo-b`.
-- [ ] Conectar ambos servicios mediante una red bridge con descubrimiento por
+- [x] Crear la imagen y la configuracion Compose para `nodo-a` y `nodo-b`.
+- [x] Conectar ambos servicios mediante una red bridge con descubrimiento por
   nombre.
-- [ ] Verificar que ambos nodos sirvan la aplicacion y puedan comunicarse.
+- [x] Verificar los health checks de ambos nodos y la comunicacion entre ellos
+  usando DNS de Compose; comprobar que el endpoint WebSocket responde en ambos
+  puertos publicados.
+- [ ] Probar los pasos manuales y revisar los cambios antes de integrar.
 
 ### `feat/interfaz-webrtc`
 
@@ -55,3 +58,4 @@ requisitos principales.
 | 2026-11-29 | `docs/add-final-report` / PR #1 | Se agrego el informe PDF a `docs/` y se integro en `main` mediante el PR. |
 | 2026-11-29 | `docs/bitacora` | Se sincronizo `main`, se documento el plan de ramas y se integro mediante PR #2. |
 | 2026-11-30 | `feat/senalizacion-websocket` | Se implementaron el servidor HTTP/WebSocket, salas de dos clientes y retransmision de senales. Cuatro pruebas pasaron con Node.js 26 LTS; pendiente: integracion con navegadores y revision antes de integrar. |
+| 2026-11-30 | `feat/despliegue-docker-compose` | Se definieron la imagen Node.js 20 y los servicios `nodo-a` y `nodo-b` en una red bridge. Ambos pasaron el health check, se probaron por los puertos 3001/3002, resolvieron el nombre del otro y aceptaron conexiones WebSocket. Cuatro pruebas del servidor tambien pasaron. |
