@@ -1,9 +1,16 @@
+const fs = require("node:fs");
 const http = require("node:http");
+const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const { WebSocket, WebSocketServer } = require("ws");
 
 const SIGNALING_MESSAGE_TYPES = new Set(["offer", "answer", "ice-candidate"]);
 const ROOM_CODE_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
+const STATIC_FILES = new Map([
+  ["/", { filename: "index.html", contentType: "text/html; charset=utf-8" }],
+  ["/app.js", { filename: "app.js", contentType: "text/javascript; charset=utf-8" }],
+  ["/styles.css", { filename: "styles.css", contentType: "text/css; charset=utf-8" }]
+]);
 
 function createSignalingServer() {
   const rooms = new Map();
@@ -51,6 +58,25 @@ function createSignalingServer() {
     if (request.method === "GET" && requestUrl.pathname === "/health") {
       response.writeHead(200, { "content-type": "application/json; charset=utf-8" });
       response.end(JSON.stringify({ status: "ok" }));
+      return;
+    }
+
+    const staticFile = STATIC_FILES.get(requestUrl.pathname);
+    if (request.method === "GET" && staticFile) {
+      fs.readFile(path.join(__dirname, "public", staticFile.filename), (error, content) => {
+        if (error) {
+          console.error(`No se pudo leer el archivo ${staticFile.filename}:`, error);
+          response.writeHead(500, { "content-type": "text/plain; charset=utf-8" });
+          response.end("No se pudo cargar la aplicacion.");
+          return;
+        }
+
+        response.writeHead(200, {
+          "content-type": staticFile.contentType,
+          "x-content-type-options": "nosniff"
+        });
+        response.end(content);
+      });
       return;
     }
 

@@ -28,6 +28,19 @@ mensaje `joined`; el segundo recibe `isInitiator: false`. El servidor notifica
 El servidor reenvia la senal al otro participante sin transmitir audio, video
 ni archivos. Al cerrar la conexion, el otro cliente recibe `peer-left`.
 
+## Interfaz de llamada
+
+Con Docker Compose iniciado, abre `http://localhost:3001` (o
+`http://localhost:3002`) en dos ventanas o pestañas del navegador. Ambos
+participantes deben usar el mismo puerto y escribir el mismo codigo de sala.
+La primera persona que se una inicia la llamada cuando la segunda ya este
+conectada; ambos navegadores solicitaran permiso para usar camara y microfono.
+
+La camara y el microfono requieren un contexto seguro: usa `localhost` para
+pruebas locales. La configuracion inicial de WebRTC usa un servidor STUN
+publico para descubrir rutas de red; algunas redes restrictivas pueden requerir
+un servidor TURN, que no forma parte de este proyecto.
+
 ## Pruebas
 
 ```powershell
