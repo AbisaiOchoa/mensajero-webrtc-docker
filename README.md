@@ -41,6 +41,18 @@ pruebas locales. La configuracion inicial de WebRTC usa un servidor STUN
 publico para descubrir rutas de red; algunas redes restrictivas pueden requerir
 un servidor TURN, que no forma parte de este proyecto.
 
+Cuando el canal P2P esta conectado, la interfaz permite enviar mensajes y
+archivos. Los archivos se dividen en bloques para el envio y se comprueba su
+integridad con SHA-256 antes de habilitar la descarga. El contenido viaja entre
+navegadores por `RTCDataChannel`, no pasa por los contenedores. El navegador
+receptor mantiene los bloques en memoria hasta terminar la verificacion; el
+tamano maximo practico depende de la memoria disponible en ambos dispositivos.
+
+Durante una llamada, escribe un mensaje en **Chat y archivos** y pulsa
+**Enviar**. Para un archivo, selecciona el archivo y pulsa **Enviar archivo**;
+al terminar, el otro participante vera un enlace de descarga solo si coincide
+la verificacion SHA-256.
+
 ## Pruebas
 
 ```powershell
