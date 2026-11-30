@@ -33,3 +33,37 @@ ni archivos. Al cerrar la conexion, el otro cliente recibe `peer-left`.
 ```powershell
 npm test
 ```
+
+## Despliegue con Docker Compose
+
+Requiere Docker Desktop con Docker Compose.
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+Compose inicia dos instancias del servidor en la misma red bridge:
+
+- `http://localhost:3001/health` y `ws://localhost:3001/signal` corresponden a
+  `nodo-a`.
+- `http://localhost:3002/health` y `ws://localhost:3002/signal` corresponden a
+  `nodo-b`.
+
+Comprueba que ambos nodos respondan:
+
+```powershell
+Invoke-RestMethod http://localhost:3001/health
+Invoke-RestMethod http://localhost:3002/health
+docker compose exec -T nodo-a node -e "fetch('http://nodo-b:3000/health').then(async (r) => { console.log(await r.text()); process.exit(r.ok ? 0 : 1); }).catch((e) => { console.error(e); process.exit(1); })"
+```
+
+En la red interna, los servicios se descubren por sus nombres `nodo-a` y
+`nodo-b`. Cada proceso mantiene sus propias salas en memoria: para intercambiar
+senales, ambos clientes deben conectarse al mismo nodo.
+
+Para detener y eliminar los contenedores y la red:
+
+```powershell
+docker compose down
+```
