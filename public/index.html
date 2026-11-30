@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a2b">
+    <title>Mensajero WebRTC</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Mensajero WebRTC, inicio">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>mensajero<span class="brand-accent">.</span></span>
+        </a>
+        <span class="topbar-label">LLAMADAS P2P</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">COMUNICACION DIRECTA</p>
+        <h1 id="page-title">Una conversacion, <span>sin intermediarios.</span></h1>
+        <p class="intro-copy">
+          Crea una sala y comparte el mismo codigo con la otra persona para
+          iniciar una llamada de audio y video.
+        </p>
+      </section>
+
+      <section class="call-panel" aria-label="Sala y controles de llamada">
+        <form id="room-form" class="room-form">
+          <label for="room-code">Codigo de sala</label>
+          <div class="room-controls">
+            <input id="room-code" name="room" type="text" value="sala-demo"
+              maxlength="32" pattern="[A-Za-z0-9_\-]{1,32}" autocomplete="off"
+              aria-describedby="room-help" required>
+            <button id="join-button" class="button button-primary" type="submit">
+              Unirme a la sala
+            </button>
+            <button id="leave-button" class="button button-secondary" type="button" disabled>
+              Salir
+            </button>
+          </div>
+          <p id="room-help" class="field-help">Usa de 1 a 32 letras, numeros, guiones o guiones bajos.</p>
+        </form>
+
+        <div class="call-status" role="status" aria-live="polite">
+          <span id="status-indicator" class="status-indicator" aria-hidden="true"></span>
+          <span id="call-status">Desconectado. Ingresa un codigo para comenzar.</span>
+        </div>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+
+        <div class="video-grid">
+          <figure class="video-card">
+            <video id="local-video" autoplay playsinline muted></video>
+            <figcaption><span class="video-dot"></span>Tu camara</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video id="remote-video" autoplay playsinline controls></video>
+            <figcaption><span class="video-dot video-dot-remote"></span>Participante</figcaption>
+          </figure>
+        </div>
+
+        <div class="call-actions">
+          <p id="call-hint">Al entrar la otra persona, podras iniciar la llamada.</p>
+          <button id="call-button" class="button button-call" type="button" disabled>
+            Iniciar llamada
+          </button>
+        </div>
+      </section>
+
+      <footer class="privacy-note">
+        <span class="privacy-icon" aria-hidden="true">↗</span>
+        <p>Tu audio y video viajan directamente entre navegadores. El servidor solo ayuda a conectarlos.</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -32,9 +32,11 @@ completada hasta probarla.
 
 ### `feat/interfaz-webrtc`
 
-- [ ] Crear una interfaz sencilla para iniciar y terminar una llamada.
-- [ ] Solicitar acceso a camara y microfono y mostrar el video local y remoto.
-- [ ] Verificar una llamada entre dos clientes usando la senalizacion.
+- [x] Crear una interfaz sencilla para entrar a una sala e iniciar/salir de una
+  llamada.
+- [x] Solicitar acceso a camara y microfono, y mostrar el video local y remoto.
+- [x] Verificar una llamada entre dos navegadores usando la senalizacion.
+- [x] Probar los pasos manuales y revisar los cambios antes de integrar.
 
 ### `feat/chat-archivos-p2p`
 
@@ -59,3 +61,4 @@ requisitos principales.
 | 2026-11-29 | `docs/bitacora` | Se sincronizo `main`, se documento el plan de ramas y se integro mediante PR #2. |
 | 2026-11-30 | `feat/senalizacion-websocket` | Se implementaron el servidor HTTP/WebSocket, salas de dos clientes y retransmision de senales. Cuatro pruebas pasaron con Node.js 26 LTS; pendiente: integracion con navegadores y revision antes de integrar. |
 | 2026-11-30 | `feat/despliegue-docker-compose` | Se definieron la imagen Node.js 20 y los servicios `nodo-a` y `nodo-b` en una red bridge. Ambos pasaron el health check, se probaron por los puertos 3001/3002, resolvieron el nombre del otro y aceptaron conexiones WebSocket. Cuatro pruebas del servidor tambien pasaron. |
+| 2026-11-30 | `feat/interfaz-webrtc` | Se agregaron la interfaz, el servicio de archivos estaticos y la logica WebRTC. Cinco pruebas, sintaxis y Compose pasan; el usuario verifico manualmente audio y video entre dos pestañas del navegador. |

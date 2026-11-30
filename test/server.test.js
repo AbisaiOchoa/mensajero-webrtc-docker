@@ -53,6 +53,24 @@ test("health endpoint reports that the server is ready", async (t) => {
   assert.deepEqual(await response.json(), { status: "ok" });
 });
 
+test("the app page and its static assets are served", async (t) => {
+  const server = await createTestServer(t);
+  const baseUrl = new URL(server.healthUrl);
+
+  const page = await fetch(new URL("/", baseUrl));
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get("content-type"), /text\/html/);
+  assert.match(await page.text(), /Mensajero WebRTC/);
+
+  const script = await fetch(new URL("/app.js", baseUrl));
+  assert.equal(script.status, 200);
+  assert.match(script.headers.get("content-type"), /javascript/);
+
+  const styles = await fetch(new URL("/styles.css", baseUrl));
+  assert.equal(styles.status, 200);
+  assert.match(styles.headers.get("content-type"), /text\/css/);
+});
+
 test("two clients join a room and signaling messages are relayed", async (t) => {
   const server = await createTestServer(t);
   const first = await server.connect();
