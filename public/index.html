@@ -67,6 +67,38 @@
             Iniciar llamada
           </button>
         </div>
+
+        <section class="messaging-panel" aria-labelledby="messaging-title">
+          <div class="messaging-heading">
+            <div>
+              <p class="eyebrow">CANAL DIRECTO</p>
+              <h2 id="messaging-title">Chat y archivos</h2>
+            </div>
+            <span id="channel-state" class="channel-state">Desconectado</span>
+          </div>
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite">
+            <p id="chat-empty" class="chat-empty">Los mensajes apareceran aqui cuando se conecte la llamada.</p>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <label class="visually-hidden" for="chat-input">Escribe un mensaje</label>
+            <input id="chat-input" type="text" maxlength="4000"
+              placeholder="Escribe un mensaje..." autocomplete="off" disabled>
+            <button id="send-chat-button" class="button button-primary" type="submit" disabled>
+              Enviar
+            </button>
+          </form>
+          <div class="file-transfer">
+            <label class="file-picker" for="file-input">Seleccionar archivo</label>
+            <input id="file-input" type="file" disabled>
+            <button id="send-file-button" class="button button-secondary" type="button" disabled>
+              Enviar archivo
+            </button>
+          </div>
+          <progress id="file-progress" class="file-progress" max="100" value="0" hidden></progress>
+          <p id="transfer-status" class="transfer-status" role="status" aria-live="polite">
+            Los archivos se transfieren directamente entre navegadores.
+          </p>
+        </section>
       </section>
 
       <footer class="privacy-note">

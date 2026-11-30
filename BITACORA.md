@@ -40,9 +40,15 @@ completada hasta probarla.
 
 ### `feat/chat-archivos-p2p`
 
-- [ ] Implementar chat mediante `RTCDataChannel`.
-- [ ] Implementar envio y recepcion de archivos entre navegadores.
-- [ ] Verificar el contenido recibido y documentar los limites probados.
+- [x] Implementar chat mediante `RTCDataChannel`.
+- [x] Implementar envio y recepcion de archivos por bloques con verificacion
+  SHA-256.
+- [x] Verificar en navegador el chat P2P y la transferencia de un archivo de
+  prueba de 2 MB; el SHA-256 recibido coincide con el original.
+- [x] Documentar en README que el receptor conserva los bloques en memoria; el
+  tamano maximo practico depende de los recursos del navegador.
+- [x] Probar manualmente la llamada, chat y transferencia de 2 MB; el usuario
+  confirmo que los SHA-256 del archivo original y el recibido coinciden.
 
 ### `docs/entrega-final-demo`
 
@@ -62,3 +68,4 @@ requisitos principales.
 | 2026-11-30 | `feat/senalizacion-websocket` | Se implementaron el servidor HTTP/WebSocket, salas de dos clientes y retransmision de senales. Cuatro pruebas pasaron con Node.js 26 LTS; pendiente: integracion con navegadores y revision antes de integrar. |
 | 2026-11-30 | `feat/despliegue-docker-compose` | Se definieron la imagen Node.js 20 y los servicios `nodo-a` y `nodo-b` en una red bridge. Ambos pasaron el health check, se probaron por los puertos 3001/3002, resolvieron el nombre del otro y aceptaron conexiones WebSocket. Cuatro pruebas del servidor tambien pasaron. |
 | 2026-11-30 | `feat/interfaz-webrtc` | Se agregaron la interfaz, el servicio de archivos estaticos y la logica WebRTC. Cinco pruebas, sintaxis y Compose pasan; el usuario verifico manualmente audio y video entre dos pestañas del navegador. |
+| 2026-11-30 | `feat/chat-archivos-p2p` | Se agregaron mensajes y transferencia de archivos en bloques por `RTCDataChannel`, con control de flujo y SHA-256. Cinco pruebas y sintaxis pasan; navegador automatizado y usuario verificaron un archivo de 2 MB con hashes coincidentes. |
