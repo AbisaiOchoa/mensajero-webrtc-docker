@@ -10,14 +10,15 @@ completada hasta probarla.
 
 - [x] Sincronizar la rama local `main` con el merge del informe.
 - [x] Crear esta bitacora y acordar objetivos verificables.
-- [ ] Revisar el contenido en VS Code antes de integrar la rama.
+- [x] Revisar el contenido en VS Code antes de integrar la rama.
 
 ### `feat/senalizacion-websocket`
 
-- [ ] Crear el servidor Node.js y el endpoint WebSocket para senalizacion.
-- [ ] Implementar el intercambio de mensajes necesarios para iniciar una conexion
-  entre dos navegadores.
-- [ ] Verificar la conexion y el intercambio de senales desde dos clientes.
+- [x] Crear el servidor Node.js y el endpoint WebSocket para senalizacion.
+- [x] Implementar salas de dos participantes y retransmitir offer, answer e ICE.
+- [x] Verificar con pruebas automatizadas el health check, ingreso a salas,
+  retransmision de offer, limite de dos participantes y salida por desconexion.
+- [ ] Probar la senalizacion desde dos navegadores al integrar la interfaz.
 
 ### `feat/despliegue-docker-compose`
 
@@ -52,4 +53,5 @@ requisitos principales.
 | Fecha | Rama / referencia | Trabajo y verificacion |
 |---|---|---|
 | 2026-11-29 | `docs/add-final-report` / PR #1 | Se agrego el informe PDF a `docs/` y se integro en `main` mediante el PR. |
-| 2026-11-29 | `docs/bitacora` | Se sincronizo `main` despues del merge y se documento el plan de ramas. Pendiente: revision local antes de integrar. |
+| 2026-11-29 | `docs/bitacora` | Se sincronizo `main`, se documento el plan de ramas y se integro mediante PR #2. |
+| 2026-11-30 | `feat/senalizacion-websocket` | Se implementaron el servidor HTTP/WebSocket, salas de dos clientes y retransmision de senales. Cuatro pruebas pasaron con Node.js 26 LTS; pendiente: integracion con navegadores y revision antes de integrar. |
