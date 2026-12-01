@@ -138,6 +138,26 @@
         text-align: center;
       }
 
+      .screenshot-gallery figure {
+        margin: 14px 0 20px;
+        break-inside: avoid;
+      }
+
+      .screenshot-gallery img {
+        display: block;
+        width: 100%;
+        max-height: 160mm;
+        border: 1px solid #d5dee6;
+        object-fit: contain;
+      }
+
+      .screenshot-gallery figcaption {
+        margin-top: 5px;
+        color: #526277;
+        font-size: 8.5pt;
+        text-align: center;
+      }
+
       .note {
         padding: 10px 12px;
         border-left: 3px solid #e3aa42;
@@ -362,7 +382,47 @@ docker compose down</pre>
       </section>
 
       <section>
-        <h2>9. Referencias tecnicas</h2>
+        <h2>9. Capturas paso a paso</h2>
+        <p>Las capturas muestran la preparacion del entorno, el despliegue local y el uso de la aplicacion. Se presentan en el mismo orden que en el PDF actualizado.</p>
+        <div class="screenshot-gallery">
+          <h3>Preparacion y despliegue</h3>
+          <figure><img src="manual-capturas/captura-01.jpg" alt="Docker Desktop abierto antes del despliegue"><figcaption>Docker Desktop abierto antes de iniciar los contenedores.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-02.jpg" alt="Proyecto abierto en el editor y la terminal"><figcaption>Proyecto abierto en el editor junto con la terminal.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-03.jpg" alt="Terminal preparada para ejecutar comandos"><figcaption>Terminal preparada para ejecutar los comandos del proyecto.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-04.jpg" alt="Ejecucion de comandos en la terminal"><figcaption>Ejecucion del despliegue desde la terminal.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-05.jpg" alt="Salida del comando de despliegue"><figcaption>Salida de los comandos de despliegue.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-06.jpg" alt="Servicios Docker en la terminal"><figcaption>Actividad de los servicios Docker en la terminal.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-07.jpg" alt="Comprobacion de los servicios Docker"><figcaption>Comprobacion del estado de los servicios.</figcaption></figure>
+
+          <h3>Acceso a la aplicacion y sala</h3>
+          <figure><img src="manual-capturas/captura-08.jpg" alt="Acceso al entorno web local"><figcaption>Acceso al entorno web local desde el navegador.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-09.jpg" alt="Pagina del mensajero WebRTC"><figcaption>Pagina del mensajero WebRTC en el navegador.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-10.jpg" alt="Navegacion del navegador durante el acceso"><figcaption>Vista del navegador durante el acceso a la aplicacion.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-11.jpg" alt="Interfaz de la aplicacion abierta"><figcaption>Interfaz de la aplicacion abierta.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-12.jpg" alt="Control para ingresar a la sala"><figcaption>Acceso al control para ingresar a la sala.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-13.jpg" alt="Ingreso a la sala desde la interfaz"><figcaption>Ingreso a la sala desde la interfaz.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-14.jpg" alt="Inicio de llamada desde la interfaz"><figcaption>Inicio de la llamada desde la interfaz.</figcaption></figure>
+
+          <h3>Llamada, chat y transferencia de archivos</h3>
+          <figure><img src="manual-capturas/captura-15.jpg" alt="Llamada activa con dos vistas de video"><figcaption>Llamada activa entre los navegadores.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-16.jpg" alt="Interfaz de chat durante la llamada"><figcaption>Interfaz de chat durante la llamada.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-17.jpg" alt="Controles del chat durante la llamada"><figcaption>Uso de los controles del chat.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-18.jpg" alt="Envio de un mensaje desde el chat"><figcaption>Envio de un mensaje desde el chat.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-19.jpg" alt="Seleccion de un archivo en el sistema"><figcaption>Seleccion de un archivo en el sistema.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-20.jpg" alt="Llamada y chat durante la preparacion del archivo"><figcaption>Vista de la llamada y el chat durante la transferencia.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-21.jpg" alt="Archivo compartido en el chat"><figcaption>Archivo compartido desde el chat.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-22.jpg" alt="Chat despues de compartir el archivo"><figcaption>Chat despues de compartir el archivo.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-23.jpg" alt="Aviso de transferencia en la interfaz"><figcaption>Aviso de transferencia en la interfaz.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-24.jpg" alt="Seleccion del archivo que se va a compartir"><figcaption>Seleccion del archivo que se va a compartir.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-25.jpg" alt="Llamada y chat despues de compartir el archivo"><figcaption>Llamada y chat despues de compartir el archivo.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-26.jpg" alt="Estado final de los participantes"><figcaption>Estado de los participantes al finalizar el flujo.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-27.jpg" alt="Comandos de terminal para cerrar los contenedores"><figcaption>Comandos de terminal para cerrar los contenedores.</figcaption></figure>
+          <figure><img src="manual-capturas/captura-28.jpg" alt="Verificacion de cierre del despliegue"><figcaption>Verificacion del cierre del despliegue.</figcaption></figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>10. Referencias tecnicas</h2>
         <ul>
           <li>Node.js, modulo HTTP: <a href="https://nodejs.org/api/http.html">nodejs.org/api/http.html</a>.</li>
           <li>Proyecto WebSocket <code>ws</code>: <a href="https://github.com/websockets/ws">github.com/websockets/ws</a>.</li>
