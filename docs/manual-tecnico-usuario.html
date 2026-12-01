@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual tecnico y de usuario - Mensajero WebRTC</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+
+      :root {
+        color: #172238;
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.5;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #173c55;
+        line-height: 1.2;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30pt;
+      }
+
+      h2 {
+        margin: 24px 0 10px;
+        padding-bottom: 5px;
+        border-bottom: 2px solid #65cfad;
+        font-size: 18pt;
+      }
+
+      h3 {
+        margin: 16px 0 6px;
+        font-size: 12pt;
+      }
+
+      p {
+        margin: 7px 0;
+      }
+
+      ul,
+      ol {
+        margin: 6px 0;
+        padding-left: 22px;
+      }
+
+      li {
+        margin: 3px 0;
+      }
+
+      code {
+        padding: 1px 4px;
+        border-radius: 3px;
+        background: #edf2f7;
+        font-family: Consolas, monospace;
+        font-size: 9pt;
+      }
+
+      pre {
+        overflow-wrap: anywhere;
+        padding: 10px 12px;
+        border-left: 3px solid #65cfad;
+        background: #f1f5f8;
+        font-family: Consolas, monospace;
+        font-size: 8.5pt;
+        white-space: pre-wrap;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 14px;
+      }
+
+      th,
+      td {
+        padding: 6px 8px;
+        border: 1px solid #cbd5df;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #eaf2f4;
+      }
+
+      .cover {
+        display: flex;
+        min-height: 220mm;
+        flex-direction: column;
+        justify-content: center;
+        break-after: page;
+      }
+
+      .eyebrow {
+        margin-bottom: 14px;
+        color: #16846e;
+        font-size: 10pt;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+
+      .subtitle {
+        max-width: 600px;
+        margin-top: 16px;
+        color: #526277;
+        font-size: 15pt;
+      }
+
+      .cover-note {
+        margin-top: 50px;
+        padding: 14px;
+        border-left: 4px solid #65cfad;
+        background: #f1f7f6;
+      }
+
+      .diagram {
+        width: 100%;
+        margin: 12px 0 4px;
+        border: 1px solid #d5dee6;
+        background: #fbfcfd;
+      }
+
+      .caption {
+        color: #526277;
+        font-size: 8.5pt;
+        text-align: center;
+      }
+
+      .note {
+        padding: 10px 12px;
+        border-left: 3px solid #e3aa42;
+        background: #fff8e9;
+      }
+
+      .page-break {
+        break-before: page;
+      }
+
+      .footer {
+        margin-top: 24px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5df;
+        color: #526277;
+        font-size: 8pt;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cover">
+      <p class="eyebrow">SISTEMAS DISTRIBUIDOS</p>
+      <h1>Mensajero WebRTC<br>en contenedores Docker</h1>
+      <p class="subtitle">Manual tecnico, guia de usuario y referencia para la demostracion</p>
+      <div class="cover-note">
+        <strong>Objetivo del proyecto</strong>
+        <p>Comunicar dos navegadores con audio, video, chat y transferencia directa de archivos, usando Docker para desplegar los servidores web y de senalizacion.</p>
+        <p>Version: 1.0 | Fecha: 30 de noviembre de 2026</p>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Resumen y alcance</h2>
+        <p>La aplicacion entrega una pagina web y usa WebSocket para intercambiar la oferta, respuesta y candidatos ICE necesarios para iniciar WebRTC. Una vez establecida la conexion, el audio, el video, los mensajes y los archivos circulan entre los navegadores. Los servidores no retransmiten esos medios ni el contenido de los archivos.</p>
+        <p>El proyecto Compose contiene dos instancias independientes, <code>nodo-a</code> y <code>nodo-b</code>. Cada una mantiene las salas de senalizacion en memoria. Por ello, las dos personas deben abrir la misma instancia y usar el mismo codigo de sala.</p>
+        <p>El alcance probado es una llamada entre dos participantes. La configuracion usa un servidor STUN publico; no incluye TURN, persistencia de salas, autenticacion ni llamadas grupales.</p>
+      </section>
+
+      <section>
+        <h2>2. Arquitectura</h2>
+        <svg class="diagram" viewBox="0 0 900 300" role="img" aria-labelledby="architecture-title architecture-desc">
+          <title id="architecture-title">Arquitectura de dos nodos y comunicacion P2P</title>
+          <desc id="architecture-desc">Dos navegadores acceden al mismo nodo para la senalizacion y se conectan directamente entre si para el audio, video, chat y archivos. Los nodos Docker son independientes y estan en una red bridge.</desc>
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+              <path d="M0,0 L10,4 L0,8 z" fill="#287b70"></path>
+            </marker>
+            <marker id="arrow-start" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto">
+              <path d="M10,0 L0,4 L10,8 z" fill="#63799a"></path>
+            </marker>
+          </defs>
+          <rect x="520" y="12" width="360" height="270" rx="14" fill="#f3f7fa" stroke="#91a5b8" stroke-dasharray="7 5"></rect>
+          <text x="700" y="34" text-anchor="middle" fill="#526277" font-size="13" font-weight="700">RED BRIDGE DE DOCKER COMPOSE</text>
+          <rect x="24" y="56" width="195" height="68" rx="10" fill="#eaf7f3" stroke="#65a995" stroke-width="2"></rect>
+          <text x="121" y="84" text-anchor="middle" fill="#173c55" font-size="15" font-weight="700">Navegador A</text>
+          <text x="121" y="105" text-anchor="middle" fill="#526277" font-size="12">camara, microfono y chat</text>
+          <rect x="24" y="174" width="195" height="68" rx="10" fill="#eaf7f3" stroke="#65a995" stroke-width="2"></rect>
+          <text x="121" y="202" text-anchor="middle" fill="#173c55" font-size="15" font-weight="700">Navegador B</text>
+          <text x="121" y="223" text-anchor="middle" fill="#526277" font-size="12">camara, microfono y chat</text>
+          <rect x="600" y="57" width="220" height="70" rx="10" fill="#ffffff" stroke="#287b70" stroke-width="2"></rect>
+          <text x="710" y="84" text-anchor="middle" fill="#173c55" font-size="15" font-weight="700">nodo-a</text>
+          <text x="710" y="106" text-anchor="middle" fill="#526277" font-size="12">HTTP + senalizacion WebSocket</text>
+          <rect x="600" y="173" width="220" height="70" rx="10" fill="#ffffff" stroke="#91a5b8" stroke-width="2"></rect>
+          <text x="710" y="200" text-anchor="middle" fill="#173c55" font-size="15" font-weight="700">nodo-b</text>
+          <text x="710" y="222" text-anchor="middle" fill="#526277" font-size="12">instancia independiente</text>
+          <path d="M219 76 C350 40 480 48 600 78" fill="none" stroke="#287b70" stroke-width="2" marker-end="url(#arrow)"></path>
+          <text x="408" y="49" text-anchor="middle" fill="#287b70" font-size="12">HTTP / WebSocket</text>
+          <path d="M219 220 C360 260 492 150 600 111" fill="none" stroke="#287b70" stroke-width="2" marker-end="url(#arrow)"></path>
+          <text x="404" y="245" text-anchor="middle" fill="#287b70" font-size="12">HTTP / WebSocket</text>
+          <path d="M121 132 L121 165" fill="none" stroke="#63799a" stroke-width="2" marker-start="url(#arrow-start)" marker-end="url(#arrow)"></path>
+          <text x="230" y="151" fill="#526277" font-size="12">WebRTC P2P: audio, video, chat y archivos</text>
+        </svg>
+        <p class="caption">La senalizacion y el contenido P2P son flujos distintos. Los dos navegadores de una sala deben apuntar al mismo puerto: 3001 para nodo-a o 3002 para nodo-b.</p>
+      </section>
+
+      <section>
+        <h2>3. Secuencia de llamada y estados</h2>
+        <ol>
+          <li>Ambos navegadores abren la misma instancia y envian el codigo de sala por WebSocket.</li>
+          <li>El servidor limita la sala a dos participantes e informa que el segundo participante se unio.</li>
+          <li>El iniciador obtiene permisos, crea una oferta WebRTC y la envia por senalizacion. El otro navegador responde con una respuesta.</li>
+          <li>Ambos intercambian candidatos ICE. Al conectarse, medios y datos viajan directamente por WebRTC.</li>
+          <li>El canal de datos transmite chat y archivos por bloques; el receptor verifica el archivo con SHA-256 antes de ofrecer la descarga.</li>
+        </ol>
+        <svg class="diagram" viewBox="0 0 900 150" role="img" aria-labelledby="states-title">
+          <title id="states-title">Estados principales de la llamada</title>
+          <defs>
+            <marker id="state-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+              <path d="M0,0 L10,4 L0,8 z" fill="#287b70"></path>
+            </marker>
+          </defs>
+          <g fill="#eaf7f3" stroke="#65a995" stroke-width="2">
+            <rect x="15" y="45" width="130" height="54" rx="10"></rect>
+            <rect x="180" y="45" width="130" height="54" rx="10"></rect>
+            <rect x="345" y="45" width="130" height="54" rx="10"></rect>
+            <rect x="510" y="45" width="150" height="54" rx="10"></rect>
+            <rect x="695" y="45" width="185" height="54" rx="10"></rect>
+          </g>
+          <g fill="#173c55" font-size="13" font-weight="700" text-anchor="middle">
+            <text x="80" y="77">Desconectado</text>
+            <text x="245" y="77">En sala</text>
+            <text x="410" y="77">Negociando</text>
+            <text x="585" y="77">Conectado</text>
+            <text x="787" y="68">Salir / fallo</text>
+            <text x="787" y="86" font-size="11">libera medios y canal</text>
+          </g>
+          <g stroke="#287b70" stroke-width="2" marker-end="url(#state-arrow)">
+            <line x1="145" y1="72" x2="176" y2="72"></line>
+            <line x1="310" y1="72" x2="341" y2="72"></line>
+            <line x1="475" y1="72" x2="506" y2="72"></line>
+            <line x1="660" y1="72" x2="691" y2="72"></line>
+          </g>
+        </svg>
+        <p class="caption">La llamada puede fallar en redes que necesiten un servicio TURN. El proyecto solo configura STUN.</p>
+      </section>
+
+      <section class="page-break">
+        <h2>4. Interfaz implementada</h2>
+        <p>La vista organiza la sala, los controles de llamada, los videos local/remoto y el canal de chat y archivos en una sola pagina. La siguiente vista esquematica corresponde a los controles que se pueden probar en el proyecto.</p>
+        <svg class="diagram" viewBox="0 0 900 390" role="img" aria-labelledby="ui-title ui-desc">
+          <title id="ui-title">Vista esquematica de la interfaz del mensajero</title>
+          <desc id="ui-desc">La interfaz incluye codigo de sala y botones para unirse o salir, dos vistas de video, control de llamada, chat, selector de archivo y progreso.</desc>
+          <rect x="36" y="18" width="828" height="354" rx="18" fill="#f3f7fa" stroke="#91a5b8" stroke-width="2"></rect>
+          <text x="64" y="52" fill="#173c55" font-size="18" font-weight="700">mensajero.</text>
+          <text x="64" y="82" fill="#526277" font-size="12">Codigo de sala</text>
+          <rect x="64" y="92" width="340" height="38" rx="7" fill="#ffffff" stroke="#91a5b8"></rect>
+          <text x="78" y="117" fill="#526277" font-size="13">sala-demo</text>
+          <rect x="420" y="92" width="138" height="38" rx="7" fill="#65cfad"></rect>
+          <text x="489" y="116" text-anchor="middle" fill="#173c55" font-size="12" font-weight="700">Unirme a la sala</text>
+          <rect x="570" y="92" width="100" height="38" rx="7" fill="#ffffff" stroke="#91a5b8"></rect>
+          <text x="620" y="116" text-anchor="middle" fill="#526277" font-size="12">Salir</text>
+          <text x="64" y="157" fill="#287b70" font-size="12">Estado: conectado / esperando a otra persona</text>
+          <rect x="64" y="172" width="368" height="104" rx="9" fill="#dce6ee" stroke="#91a5b8"></rect>
+          <rect x="448" y="172" width="368" height="104" rx="9" fill="#dce6ee" stroke="#91a5b8"></rect>
+          <text x="248" y="228" text-anchor="middle" fill="#526277" font-size="14">Tu camara</text>
+          <text x="632" y="228" text-anchor="middle" fill="#526277" font-size="14">Participante</text>
+          <rect x="64" y="289" width="150" height="34" rx="7" fill="#7798ff"></rect>
+          <text x="139" y="311" text-anchor="middle" fill="#173c55" font-size="12" font-weight="700">Iniciar llamada</text>
+          <rect x="64" y="334" width="470" height="25" rx="6" fill="#ffffff" stroke="#91a5b8"></rect>
+          <text x="77" y="351" fill="#8290a1" font-size="11">Chat y archivos: escribir mensaje / seleccionar archivo</text>
+          <rect x="550" y="289" width="266" height="70" rx="8" fill="#ffffff" stroke="#91a5b8"></rect>
+          <text x="683" y="317" text-anchor="middle" fill="#287b70" font-size="12" font-weight="700">Enviar mensaje o archivo</text>
+          <text x="683" y="339" text-anchor="middle" fill="#526277" font-size="11">progreso y verificacion SHA-256</text>
+        </svg>
+        <p class="caption">Esquema de la interfaz implementada en <code>public/index.html</code>; los permisos de medios se solicitan al iniciar la llamada.</p>
+      </section>
+
+      <section class="page-break">
+        <h2>5. Manual tecnico</h2>
+        <h3>Requisitos</h3>
+        <ul>
+          <li>Windows con Docker Desktop y Docker Compose activos.</li>
+          <li>Node.js 20 o superior para ejecutar pruebas desde el host.</li>
+          <li>Navegador moderno con WebRTC, WebSocket y permisos de camara/microfono.</li>
+        </ul>
+
+        <h3>Despliegue reproducible</h3>
+        <pre>npm ci
+npm test
+docker compose up --build --wait -d
+docker compose ps</pre>
+        <p>Los dos servicios deben aparecer como <code>healthy</code>. Desde el host, nodo-a publica el puerto 3001 y nodo-b el 3002; ambos escuchan internamente en el puerto 3000.</p>
+        <pre>Invoke-RestMethod http://localhost:3001/health
+Invoke-RestMethod http://localhost:3002/health
+docker compose down</pre>
+        <p>Para ejecutar el servidor sin Docker: <code>npm ci</code> y <code>npm start</code>. El servidor local usa el puerto 3000 por defecto; <code>PORT</code> permite cambiarlo.</p>
+
+        <h3>Componentes y protocolos</h3>
+        <table>
+          <thead><tr><th>Componente</th><th>Responsabilidad</th></tr></thead>
+          <tbody>
+            <tr><td>Node.js + HTTP</td><td>Entrega <code>public/</code> y expone <code>GET /health</code>.</td></tr>
+            <tr><td>WebSocket <code>/signal</code></td><td>Administra salas de dos clientes y reenvia offer, answer y candidatos ICE.</td></tr>
+            <tr><td>RTCPeerConnection</td><td>Negocia el enlace directo y los flujos de audio/video.</td></tr>
+            <tr><td>RTCDataChannel</td><td>Transfiere chat y archivos de forma ordenada entre navegadores.</td></tr>
+            <tr><td>Docker Compose</td><td>Ejecuta dos nodos en una red bridge y publica los puertos 3001 y 3002.</td></tr>
+          </tbody>
+        </table>
+        <p>Los archivos se dividen en fragmentos de 16 KiB y el emisor aplica control de flujo usando <code>bufferedAmount</code>. Se calcula SHA-256 antes del envio y de nuevo al recibir. El receptor conserva los fragmentos en memoria hasta formar y verificar el archivo; no hay un limite de tamano fijado por la aplicacion, pero la memoria del navegador impone un limite practico.</p>
+      </section>
+
+      <section>
+        <h2>6. Manual de usuario</h2>
+        <ol>
+          <li>Espera a que Docker Compose muestre los nodos saludables.</li>
+          <li>Abre <code>http://localhost:3001</code> en dos ventanas o pestañas. Usa el mismo puerto y codigo de sala en ambas.</li>
+          <li>Unete primero desde un navegador y luego desde el segundo. En el primero pulsa <strong>Iniciar llamada</strong>.</li>
+          <li>Permite el acceso a camara y microfono cuando el navegador lo solicite. Espera el estado de conexion.</li>
+          <li>En <strong>Chat y archivos</strong>, escribe un mensaje y pulsa <strong>Enviar</strong>.</li>
+          <li>Para compartir un archivo, pulsa <strong>Seleccionar archivo</strong>, elige un archivo local y pulsa <strong>Enviar archivo</strong>. El enlace de descarga aparece en el chat receptor solo despues de validar SHA-256.</li>
+          <li>Pulsa <strong>Salir</strong> al terminar. Para detener el despliegue, ejecuta <code>docker compose down</code>.</li>
+        </ol>
+        <p class="note">El selector de archivos permanece deshabilitado hasta que se conecte el canal P2P. Si no se habilita, confirma que ambos usuarios esten en la misma sala, en el mismo nodo, y que la llamada haya conectado.</p>
+      </section>
+
+      <section>
+        <h2>7. Verificacion y diagnostico</h2>
+        <table>
+          <thead><tr><th>Situacion</th><th>Que comprobar</th></tr></thead>
+          <tbody>
+            <tr><td>Un nodo no inicia</td><td>Ejecuta <code>docker compose ps</code> y revisa <code>docker compose logs nodo-a</code> o <code>nodo-b</code>. Comprueba que 3001 y 3002 esten disponibles.</td></tr>
+            <tr><td>Los participantes no se ven</td><td>Usa el mismo codigo y el mismo puerto. nodo-a y nodo-b mantienen salas independientes.</td></tr>
+            <tr><td>Camara o microfono no disponibles</td><td>Permite ambos permisos para localhost en la configuracion del navegador. Cierra otras aplicaciones que usen el dispositivo.</td></tr>
+            <tr><td>La llamada queda negociando o falla</td><td>Comprueba el acceso a Internet para STUN y las reglas de firewall. Algunas redes requieren TURN, no incluido en este proyecto.</td></tr>
+            <tr><td>El selector de archivo esta deshabilitado</td><td>Espera a que aparezca <code>Chat P2P conectado</code>; seleccionar archivos solo se habilita con el canal de datos abierto.</td></tr>
+            <tr><td>Falla SHA-256</td><td>No uses el enlace de descarga. Vuelve a enviar el archivo y comprueba la estabilidad de la conexion.</td></tr>
+          </tbody>
+        </table>
+        <p>Validacion registrada: cinco pruebas automatizadas; llamada de audio/video probada por el usuario; chat y transferencia de un archivo de 2 MB comprobados en navegador, con hashes SHA-256 coincidentes.</p>
+      </section>
+
+      <section>
+        <h2>8. Privacidad y limites</h2>
+        <ul>
+          <li>La senalizacion pasa por el nodo; el audio, video, chat y contenido de archivos se envian por WebRTC entre navegadores.</li>
+          <li>El codigo de sala y los mensajes de oferta/ICE pasan por el servidor WebSocket. El codigo de sala no es un sistema de autenticacion.</li>
+          <li>El navegador receptor conserva los datos de archivo en memoria durante la verificacion; archivos muy grandes pueden consumir memoria significativa.</li>
+          <li>STUN publico ayuda a descubrir rutas de red y puede conocer direcciones de red. No se configura TURN ni cifrado HTTPS para despliegue externo.</li>
+          <li>El sistema esta preparado y probado para dos participantes por sala; las llamadas grupales y compartir pantalla son funciones opcionales fuera del alcance implementado.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. Referencias tecnicas</h2>
+        <ul>
+          <li>Node.js, modulo HTTP: <a href="https://nodejs.org/api/http.html">nodejs.org/api/http.html</a>.</li>
+          <li>Proyecto WebSocket <code>ws</code>: <a href="https://github.com/websockets/ws">github.com/websockets/ws</a>.</li>
+          <li>W3C, WebRTC 1.0: <a href="https://www.w3.org/TR/webrtc/">w3.org/TR/webrtc</a>.</li>
+          <li>Docker Compose: <a href="https://docs.docker.com/compose/">docs.docker.com/compose</a>.</li>
+          <li>IETF, STUN (RFC 8489): <a href="https://www.rfc-editor.org/rfc/rfc8489">rfc-editor.org/rfc/rfc8489</a>.</li>
+          <li>MDN, Web Crypto <code>SubtleCrypto.digest()</code>: <a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest">developer.mozilla.org</a>.</li>
+        </ul>
+        <p>Node.js se eligio por su servidor HTTP integrado, la disponibilidad de WebSocket mediante una dependencia pequena y el uso de JavaScript tanto en servidor como en navegador, reduciendo la complejidad del prototipo.</p>
+      </section>
+
+      <p class="footer">Documentacion complementaria al informe de investigacion incluido en <code>docs/</code>. Proyecto academico para pruebas locales; no esta configurado como servicio publico de produccion.</p>
+    </main>
+  </body>
+</html>

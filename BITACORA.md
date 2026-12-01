@@ -18,7 +18,7 @@ completada hasta probarla.
 - [x] Implementar salas de dos participantes y retransmitir offer, answer e ICE.
 - [x] Verificar con pruebas automatizadas el health check, ingreso a salas,
   retransmision de offer, limite de dos participantes y salida por desconexion.
-- [ ] Probar la senalizacion desde dos navegadores al integrar la interfaz.
+- [x] Probar la senalizacion desde dos navegadores al integrar la interfaz.
 
 ### `feat/despliegue-docker-compose`
 
@@ -28,7 +28,7 @@ completada hasta probarla.
 - [x] Verificar los health checks de ambos nodos y la comunicacion entre ellos
   usando DNS de Compose; comprobar que el endpoint WebSocket responde en ambos
   puertos publicados.
-- [ ] Probar los pasos manuales y revisar los cambios antes de integrar.
+- [x] Probar los pasos manuales y revisar los cambios antes de integrar.
 
 ### `feat/interfaz-webrtc`
 
@@ -52,9 +52,10 @@ completada hasta probarla.
 
 ### `docs/entrega-final-demo`
 
-- [ ] Completar README e instrucciones de ejecucion y uso.
-- [ ] Revisar que la documentacion cubra los entregables y diagramas requeridos.
-- [ ] Preparar una secuencia reproducible para la demostracion final.
+- [x] Completar README e instrucciones de ejecucion y uso.
+- [x] Crear manual tecnico/de usuario con diagramas de arquitectura, estados e interfaz, y exportarlo a PDF.
+- [x] Preparar una secuencia reproducible para la demostracion final.
+- [ ] Grabar y adjuntar el video final de maximo cinco minutos.
 
 El reto opcional se considerara solo despues de completar y verificar los
 requisitos principales.
@@ -69,3 +70,4 @@ requisitos principales.
 | 2026-11-30 | `feat/despliegue-docker-compose` | Se definieron la imagen Node.js 20 y los servicios `nodo-a` y `nodo-b` en una red bridge. Ambos pasaron el health check, se probaron por los puertos 3001/3002, resolvieron el nombre del otro y aceptaron conexiones WebSocket. Cuatro pruebas del servidor tambien pasaron. |
 | 2026-11-30 | `feat/interfaz-webrtc` | Se agregaron la interfaz, el servicio de archivos estaticos y la logica WebRTC. Cinco pruebas, sintaxis y Compose pasan; el usuario verifico manualmente audio y video entre dos pestañas del navegador. |
 | 2026-11-30 | `feat/chat-archivos-p2p` | Se agregaron mensajes y transferencia de archivos en bloques por `RTCDataChannel`, con control de flujo y SHA-256. Cinco pruebas y sintaxis pasan; navegador automatizado y usuario verificaron un archivo de 2 MB con hashes coincidentes. |
+| 2026-11-30 | `docs/entrega-final-demo` | README, manual HTML/PDF con diagramas y referencias, y guion de demostracion. PDF abierto en navegador; `git diff --check`, cinco pruebas y validacion de Compose pasan. Pendiente grabar el video final. |
