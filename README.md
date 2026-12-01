@@ -42,6 +42,11 @@ SHA-256. El receptor conserva los datos en memoria hasta terminar la
 verificacion, por lo que archivos muy grandes pueden estar limitados por la
 memoria disponible. Algunas redes pueden requerir TURN; solo se configura STUN.
 
+## Video
+
+En el siguiente enlace se encuentra el Video de presentacion:
+https://drive.google.com/file/d/1jmdHfF3FWpCs27YNnW_Q-dKi7Ew4_LvP/view?usp=sharing
+
 ## Documentacion
 
 - [Manual tecnico y de usuario (PDF)](./docs/manual-tecnico-usuario.pdf)
